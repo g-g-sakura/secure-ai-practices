@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Edge Copilot 利用上の注意</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a national-agency style technical security guide, sober and exact
+   IDEA a typeset technical note: cover, reading guide, contents, numbered chapters, boxed recommendations R1..R8, appendix list, numbered bibliography
+   PICTURE the data-flow figure, captioned as 図 2.1, inside chapter 2
+   COLOUR white paper on a grey desk, deep blue #1d3c78 for headings and rules, pale blue #e9eff9 recommendation boxes, red #c0392b warning boxes
+   TYPE Source Sans 3 for numbers + Noto Sans JP for text
+   LAYOUT one A4-like paper column (max 860px) with a running header; on a phone the paper goes edge to edge */
+:root{color-scheme:light dark;--desk:light-dark(#d9dde3,#0b0f16);--paper:light-dark(#ffffff,#141a24);--ink:light-dark(#1a1f27,#e3e8f0);--mute:light-dark(#566070,#9aa6b8);--blue:light-dark(#1d3c78,#8fb0ec);--rule:light-dark(#c9d3e4,#2b3850);--rbox:light-dark(#e9eff9,#1a2538);--ibox:light-dark(#eef4ef,#16241c);--igreen:light-dark(#2e6b45,#8fd1a6);--wbox:light-dark(#fbeceb,#2a1818);--red:light-dark(#c0392b,#f08a7e);--code:light-dark(#f2f4f7,#1c2331)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:24px}
+body{margin:0;background:var(--desk);color:var(--ink);font:16px/1.8 "Noto Sans JP","Hiragino Sans","Yu Gothic",sans-serif;overflow-x:clip}
+.paper{max-width:860px;margin:32px auto;background:var(--paper);box-shadow:0 1px 3px rgba(0,0,0,.18)}
+.sheet{padding:40px clamp(18px,6vw,72px) 48px}
+.run{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:13px;color:var(--mute);border-bottom:1px solid var(--rule);padding:12px clamp(18px,6vw,72px)}
+.num{font-family:"Source Sans 3","Noto Sans JP",sans-serif}
+/* cover */
+.cover{min-height:min(92svh,1000px);display:grid;grid-template-rows:auto 1fr auto;padding:0}
+.cv-top{background:var(--blue);height:14px}
+.cv-main{padding:clamp(48px,10vw,120px) clamp(18px,6vw,72px) 32px;display:flex;flex-direction:column;justify-content:center}
+.cv-kind{font-size:15px;color:var(--mute);margin:0 0 18px;letter-spacing:.04em}
+.cv-title{font-size:clamp(30px,5vw,48px);line-height:1.25;font-weight:900;color:var(--blue);margin:0 0 20px;text-wrap:balance}
+.cv-sub{font-size:18px;margin:0 0 40px;max-width:32em}
+.cv-band{border-top:3px solid var(--blue);border-bottom:1px solid var(--rule);display:grid;grid-template-columns:repeat(auto-fit,minmax(12em,1fr));gap:0}
+.cv-band div{padding:12px 16px 12px 0;font-size:14px}
+.cv-band b{display:block;font-size:12px;color:var(--mute);font-weight:500}
+.cv-foot{padding:20px clamp(18px,6vw,72px) 32px;font-size:13px;color:var(--mute)}
+/* headings */
+h1.ch{display:flex;align-items:baseline;gap:18px;font-size:clamp(24px,3.4vw,30px);line-height:1.3;color:var(--blue);margin:56px 0 20px;padding-bottom:10px;border-bottom:2px solid var(--blue);text-wrap:balance}
+h1.ch .n{font-family:"Source Sans 3",sans-serif;font-size:clamp(40px,6vw,56px);line-height:1;font-weight:700;flex:none}
+h1.fm{font-size:24px;color:var(--blue);margin:44px 0 16px;padding-bottom:8px;border-bottom:1px solid var(--rule)}
+h2.sec{font-size:20px;color:var(--blue);margin:32px 0 10px;line-height:1.4}
+h2.sec .n,h3.sub .n{font-family:"Source Sans 3",sans-serif;margin-right:.6em}
+h3.sub{font-size:17px;margin:24px 0 8px}
+p{margin:0 0 14px}
+ul,ol{margin:0 0 14px;padding-left:1.5em}
+li{margin:5px 0}
+a{color:var(--blue)}
+code{font-family:ui-monospace,Consolas,monospace;font-size:.9em;background:var(--code);padding:1px 4px;border-radius:3px;overflow-wrap:anywhere}
+.cite{font-family:"Source Sans 3",sans-serif;font-size:.9em;white-space:nowrap}
+/* contents */
+.toc{list-style:none;padding:0;margin:0}
+.toc li{display:flex;gap:10px;align-items:baseline;margin:6px 0}
+.toc li.l2{padding-left:2.2em;font-size:15px}
+.toc .n{font-family:"Source Sans 3",sans-serif;font-weight:700;color:var(--blue);min-width:1.8em;flex:none}
+.toc a{color:var(--ink);text-decoration:none}
+.toc a:hover,.toc a:focus-visible{color:var(--blue);text-decoration:underline}
+.toc .dots{flex:1;border-bottom:1px dotted var(--rule);transform:translateY(-4px);min-width:2em}
+/* boxes */
+.reco{background:var(--rbox);border-radius:4px;margin:18px 0;padding:0 18px 14px;break-inside:avoid}
+.reco .hd{display:flex;gap:12px;align-items:baseline;padding:12px 0 8px;border-bottom:1px solid var(--rule);margin-bottom:10px}
+.reco .id{font-family:"Source Sans 3",sans-serif;font-weight:700;font-size:20px;color:var(--paper);background:var(--blue);border-radius:3px;padding:0 8px;flex:none;line-height:1.5}
+.reco .t{font-weight:700;color:var(--blue);line-height:1.5}
+.reco p:last-child,.reco ol:last-child,.reco ul:last-child{margin-bottom:0}
+.box{border-left:4px solid;padding:10px 16px;margin:18px 0;border-radius:0 4px 4px 0}
+.box .lb{font-weight:700;display:block;margin-bottom:2px}
+.box p:last-child,.box ul:last-child{margin-bottom:0}
+.info{background:var(--ibox);border-color:var(--igreen)}
+.info .lb{color:var(--igreen)}
+.warn{background:var(--wbox);border-color:var(--red)}
+.warn .lb{color:var(--red)}
+blockquote{margin:12px 0;padding:10px 16px;border-left:3px solid var(--rule);color:var(--ink)}
+blockquote p{margin:0}
+blockquote footer{font-size:13px;color:var(--mute);margin-top:4px}
+/* figure */
+figure{margin:22px 0}
+figcaption{font-size:14px;color:var(--mute);text-align:center;margin-top:10px}
+figcaption b{color:var(--ink)}
+.fig{border:1px solid var(--rule);padding:16px;display:grid;grid-template-columns:minmax(0,3fr) 48px minmax(0,1.2fr);align-items:center;background:var(--code)}
+.win{background:#fff;color:#1a1f27;border:1px solid #b9c3d3;border-radius:6px;overflow:hidden}
+.tabs{display:flex;gap:4px;background:#e3e8ef;padding:6px 6px 0;flex-wrap:wrap}
+.tab{font-size:13px;padding:5px 10px;border-radius:5px 5px 0 0;background:#eef1f5;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.tab.on{background:#fff;font-weight:700}
+.tab.hot{box-shadow:inset 0 -3px 0 #c0392b}
+.body{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);min-height:200px}
+.page{padding:12px;border-right:1px solid #d5dbe4}
+.pdfbar{font-size:12px;color:#5a6474;margin-bottom:8px;overflow-wrap:anywhere}
+.ln{height:8px;border-radius:4px;background:#d3dae5;margin:8px 0}
+.ln.s{width:62%}.ln.m{width:84%}.ln.t{height:12px;width:48%;background:#9eadc6}
+.tag{display:inline-block;font-size:12px;background:#fbe1de;color:#8f2418;border-radius:3px;padding:1px 6px;margin-top:6px}
+.side{padding:10px;background:#f2f5f9}
+.side .h{font-size:13px;font-weight:700;margin-bottom:6px}
+.bub{font-size:13px;line-height:1.5;background:#e9eff9;border:1px solid #c9d3e4;border-radius:6px;padding:6px 8px;margin-bottom:8px}
+.ctx{font-size:12px;line-height:1.5;color:#8f2418}
+.arrow{position:relative;height:100%;min-height:56px}
+.arrow svg{position:absolute;inset:0;width:100%;height:100%}
+.cloud{background:#fff;color:#1a1f27;border:1px solid #b9c3d3;border-radius:6px;padding:12px;text-align:center;font-size:14px;line-height:1.5}
+.cloud b{display:block;font-size:15px;margin-bottom:4px;color:#1d3c78}
+.cloud .k{display:block;margin-top:8px;font-size:12px;color:#5a6474}
+/* tables */
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px;margin:8px 0 4px}
+caption{caption-side:top;font-size:14px;color:var(--mute);text-align:left;padding-bottom:6px}
+caption b{color:var(--ink)}
+th{background:var(--blue);color:var(--paper);font-weight:500;font-size:14px;text-align:left;padding:8px}
+td{border-bottom:1px solid var(--rule);padding:9px 8px;vertical-align:top}
+tbody tr:nth-child(even) td{background:var(--code)}
+.flag{display:inline-block;font-size:13px;padding:0 8px;border-radius:3px;background:var(--wbox);color:var(--red);white-space:nowrap}
+.rlist td:first-child{white-space:nowrap;font-family:"Source Sans 3",sans-serif;font-weight:700;color:var(--blue)}
+.bib{list-style:none;padding:0}
+.bib li{display:grid;grid-template-columns:3em minmax(0,1fr);gap:6px;margin:8px 0;font-size:15px}
+.bib .k{font-family:"Source Sans 3",sans-serif;font-weight:600}
+.path{font-weight:700}
+.end{font-size:13px;color:var(--mute);border-top:1px solid var(--rule);margin-top:40px;padding-top:12px}
+@media(max-width:760px){.fig{grid-template-columns:minmax(0,1fr)}.arrow{height:48px}.arrow svg{transform:rotate(90deg)}.body{grid-template-columns:minmax(0,1fr)}.page{border-right:0;border-bottom:1px solid #d5dbe4}}
+@media(max-width:600px){.paper{margin:0;box-shadow:none}.paper+.paper{border-top:8px solid var(--desk)}table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:8px;border-bottom:1px solid var(--rule)}.stack td{display:block;border:0;padding:3px 0;background:none!important}.stack td::before{content:attr(data-l);display:block;font-size:12px;color:var(--mute)}}
+@media(prefers-reduced-motion:no-preference){.flow{stroke-dasharray:6 6;animation:run 1.2s linear infinite}@keyframes run{to{stroke-dashoffset:-12}}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<!-- Cover -->
+<div class="paper cover">
+  <div class="cv-top"></div>
+  <div class="cv-main">
+    <p class="cv-kind">技術ノート（案）・情報セキュリティに関する注意喚起</p>
+    <h1 class="cv-title">Microsoft Edge の Copilot を安全に使うための推奨事項</h1>
+    <p class="cv-sub">未公開の PDF や他の生成 AI との対話を、Copilot を通じて外部に送らないために</p>
+    <div class="cv-band">
+      <div><b>対象読者</b>大学・研究機関の教職員、学生、情報システム管理者</div>
+      <div><b>版</b><span class="num">1.0</span>（案）</div>
+      <div><b>情報の時点</b><span class="num">2026</span>年<span class="num">12</span>月<span class="num">6</span>日</div>
+    </div>
+  </div>
+  <div class="cv-foot">この文書は案です。Microsoft のページや Edge の画面は更新されることがあります。配布前に、参考文献のリンク先で最新の表記を確認してください。</div>
+</div>
+
+<!-- Front matter -->
+<div class="paper">
+<div class="run"><span>Edge の Copilot を安全に使うための推奨事項</span><span>前付け</span></div>
+<div class="sheet">
+
+<h1 class="fm" id="summary">要旨</h1>
+<p>Microsoft Edge の Copilot は、質問のたびに<strong>表示中のページ、開いているタブ、閲覧履歴</strong>を「閲覧コンテキスト」として Microsoft に送ることがあります。これは不具合ではなく、Microsoft が説明している仕様どおりの動作です<span class="cite">[1]</span>。作成中の論文などの PDF を Edge で開いているときや、Gemini・ChatGPT などを Edge で使っているときは、その内容が Copilot に渡るおそれがあります。設定「Copilot に Web 上のコンテキストの手がかりの読み取りを許可する」をオフにしてください（<a href="#R1">R1</a>）。</p>
+
+<h1 class="fm" id="howtoread">推奨事項の読み方</h1>
+<p>この文書では、取るべき対策を次のような囲みで示します。R1〜R6 は利用者向け、R7〜R8 は組織の管理者向けです。すべての推奨事項は<a href="#appA">付録 A</a> に一覧があります。</p>
+<div class="reco"><div class="hd"><span class="id">R0</span><span class="t">推奨事項の見出し</span></div><p>推奨事項の内容と、その手順を記載します。</p></div>
+<div class="box info"><span class="lb">情報</span><p>補足情報や、表記の違いなどの注記を示します。</p></div>
+<div class="box warn"><span class="lb">注意</span><p>特に注意すべき点や、確認されていない事柄を示します。</p></div>
+
+<h1 class="fm" id="toc">目次</h1>
+<ol class="toc">
+<li><span class="n">1</span><a href="#case">きっかけとなった事象</a><span class="dots"></span></li>
+<li><span class="n">2</span><a href="#premise">前提：隔離された環境ではない</a><span class="dots"></span></li>
+<li><span class="n">3</span><a href="#risks">想定される 2 つのリスク</a><span class="dots"></span></li>
+<li class="l2"><span class="n">3.1</span><a href="#risk1">Edge で開いた PDF の内容が外部に送られる</a><span class="dots"></span></li>
+<li class="l2"><span class="n">3.2</span><a href="#risk2">他の生成 AI との対話の内容が Copilot 側に渡る</a><span class="dots"></span></li>
+<li><span class="n">4</span><a href="#official">Microsoft 公式の説明</a><span class="dots"></span></li>
+<li><span class="n">5</span><a href="#howto">利用者向けの推奨事項</a><span class="dots"></span></li>
+<li><span class="n">6</span><a href="#org">管理者向けの推奨事項</a><span class="dots"></span></li>
+<li><span class="n">7</span><a href="#gov">日本の行政機関の動向</a><span class="dots"></span></li>
+<li><span class="n">A</span><a href="#appA">付録 A　推奨事項の一覧</a><span class="dots"></span></li>
+<li><span class="n"></span><a href="#sources">参考文献</a><span class="dots"></span></li>
+</ol>
+
+</div>
+</div>
+
+<!-- Body -->
+<div class="paper">
+<div class="run"><span>Edge の Copilot を安全に使うための推奨事項</span><span>本文</span></div>
+<div class="sheet">
+
+<h1 class="ch" id="case"><span class="n">1</span>きっかけとなった事象</h1>
+<p>この注意喚起は、2026年8月頃に実際に確認された次の事象がきっかけです。Copilot に話していない話題が、Copilot の回答に出てきました。</p>
+<ol>
+<li><strong>Gemini と相談していた。</strong>Google の Gemini を使って、Google Apps Script（GAS）で作る Web アプリの開発について対話していました。</li>
+<li><strong>Copilot には相談していなかった。</strong>同じ話題を Copilot とは一度も対話していません。Google のサービスである GAS の開発を Google の Gemini に聞き、Copilot に聞かないのは自然な使い分けです。</li>
+<li><strong>Copilot の回答に、その話題が出てきた。</strong>後日、Edge で Copilot と別の対話をしたところ、回答の中に、Copilot とは話したことのない上記の話題が含まれていました。具体的には「Google フォームからの回答時にトリガー実行される Web アプリ」という、Gemini との対話でしか扱っていない固有の内容です。</li>
+</ol>
+<p>Copilot がこの内容を知るには、Gemini での対話の内容が何らかの形で Copilot に渡っている必要があります。Gemini は Edge で使っていたため、以降の章で説明する仕組み（表示中のページ、開いているタブ、閲覧履歴を「閲覧コンテキスト」として Copilot に共有する機能）を通じて渡った可能性が高いと考えています。</p>
+<div class="box warn"><span class="lb">注意</span><p>どの経路で渡ったかを Microsoft に確認したものではありません。</p></div>
+
+<h1 class="ch" id="premise"><span class="n">2</span>前提：インターネット上の生成 AI を使う時点で、隔離された環境ではない</h1>
+<p>今日の Web ブラウザは、Web サイトを見るだけでなく、PDF ファイルを開くためにも使われます。大学や研究機関では、外部に公開していない PDF（作成中の論文、査読中の原稿、研究データの報告書、学生の個人情報を含む資料など）を、Edge で開いて読むことも珍しくありません。</p>
+<p>そのブラウザに、インターネットに接続された生成 AI（Copilot）が組み込まれています。Copilot に質問すると、質問文だけでなく、ブラウザで見ている内容も Microsoft のサーバーに送られることがあります（図 2.1）。つまり、ローカルのファイルを開いているだけのつもりでも、<strong>その場はインターネットから隔離された環境ではない</strong>と考える必要があります。</p>
+
+<figure>
+<div class="fig" role="img" aria-label="Edge のタブに開いた未公開PDFと他の生成AIの会話が、Copilot への質問とともに Microsoft のサーバーへ送られる流れの図">
+  <div class="win">
+    <div class="tabs">
+      <span class="tab on hot">論文草稿_v3.pdf</span>
+      <span class="tab hot">Gemini – GAS の相談</span>
+      <span class="tab">大学ポータル</span>
+    </div>
+    <div class="body">
+      <div class="page">
+        <div class="pdfbar">file:///C:/Users/.../論文草稿_v3.pdf</div>
+        <div class="ln t"></div>
+        <div class="ln m"></div><div class="ln"></div><div class="ln s"></div>
+        <div class="ln m"></div><div class="ln s"></div>
+        <span class="tag">未公開・投稿前</span>
+      </div>
+      <div class="side">
+        <div class="h">Copilot</div>
+        <div class="bub">この内容を要約して</div>
+        <div class="ctx">送られうるもの：表示中ページの本文、URL、タイトル、開いているタブ、閲覧履歴</div>
+      </div>
+    </div>
+  </div>
+  <div class="arrow" aria-hidden="true">
+    <svg viewBox="0 0 56 40" preserveAspectRatio="none"><line class="flow" x1="4" y1="20" x2="44" y2="20" stroke="#c0392b" stroke-width="3"/><path d="M42 12 L54 20 L42 28 Z" fill="#c0392b"/></svg>
+  </div>
+  <div class="cloud"><b>Microsoft のサーバー</b>インターネット上の生成 AI で処理<span class="k">組織の管理外。学内ネットワークから隔離されていない</span></div>
+</div>
+<figcaption><b>図 2.1</b>　閲覧コンテキストが Copilot への質問とともに送られる流れ（説明のための例。ファイル名などは架空のもの）</figcaption>
+</figure>
+
+<h1 class="ch" id="risks"><span class="n">3</span>想定される 2 つのリスク</h1>
+
+<h2 class="sec" id="risk1"><span class="n">3.1</span>Edge で開いた PDF の内容が、Copilot を通じて外部に送られる</h2>
+<p>Edge で PDF を表示したまま Copilot を使うと、その PDF の本文が閲覧コンテキストとして Copilot に共有されることがあります。Microsoft は、Copilot が PDF を要約できること、PDF のページ内容にアクセスできることを公式に説明しています<span class="cite">[2][3]</span>。</p>
+<ul>
+<li>未公開の論文や原稿が、組織の管理外のサーバーで処理されます。</li>
+<li>「この PDF について」と明示的に頼まなくても、ページに関係する質問をすると内容が使われることがあります。</li>
+<li>ローカルの <code>file:///</code> で開いた PDF も、Edge で表示している限り「表示中のページ」です。</li>
+</ul>
+
+<h2 class="sec" id="risk2"><span class="n">3.2</span>他の生成 AI との対話の内容が、Copilot 側に渡る</h2>
+<p>Edge で Gemini や ChatGPT などを使うと、その会話画面も「Web ページ」の 1 つです。Copilot が閲覧コンテキストとして使うのは、表示中のページ、開いているタブ、閲覧履歴です。そのため、他の生成 AI との会話の内容や、そこで出てきた固有名称が Copilot に渡り、Copilot の回答に現れることがあります。</p>
+<ul>
+<li><a href="#case">第 1 章</a>の事象では、Gemini で相談した Google Apps Script の話題（固有の内容を含む）が、Edge の Copilot の回答に出てきました。</li>
+<li>他の生成 AI の利用規約や組織の承認範囲で守っていたつもりの情報が、別の事業者に渡ることになります。</li>
+</ul>
+<div class="box info"><span class="lb">情報</span><p>Microsoft の公式ページは「他の生成 AI の会話」と名指ししてはいません。上の説明は、公式に示されている対象（ページ内容、タブ、閲覧履歴）から導いたものです。</p></div>
+
+<h1 class="ch" id="official"><span class="n">4</span>Microsoft 公式の説明</h1>
+<p>Microsoft に問い合わせると「仕様どおりの動作です」という回答になります。実際に Microsoft の公式ページは、閲覧データが質問とともに Copilot に共有されることを、次のように説明しています。以下は公式ページからの抜粋です（2026年12月6日に確認）。</p>
+
+<h2 class="sec"><span class="n">4.1</span>コンテキスト ヒントとは何か</h2>
+<blockquote><p>「コンテキスト ヒントを使用すると、Copilot は現在の閲覧セッションの情報 (表示しているページなど) を使用して、より関連性の高い回答や提案を提供できます。」</p><footer>出典 <span class="cite">[1]</span></footer></blockquote>
+
+<h2 class="sec"><span class="n">4.2</span>いつ、何が共有されるか</h2>
+<blockquote><p>「Copilot に質問したり要求したりすると、追加のコンテキストを提供するために閲覧データが Copilot と共有されます。」</p><footer>出典 <span class="cite">[1]</span></footer></blockquote>
+<p>同じページは、閲覧コンテキストとして共有されるデータとして「URL」「ページ タイトル」「ページ コンテンツまたはスクリーンショット」「閲覧履歴」を挙げています。</p>
+<blockquote><p>「Edge の Copilot では、開いているタブ、ビデオ、または PDF を要約し、質問に答え、表示している内容に基づいてプロンプトを提案できます。」</p><footer>出典 <span class="cite">[2]</span></footer></blockquote>
+<blockquote><p>“PDFs — Copilot access to page content is supported”（PDF：Copilot によるページ内容へのアクセスに対応）</p><footer>出典 <span class="cite">[3]</span>（組織向け Edge for Business の説明）</footer></blockquote>
+
+<h2 class="sec"><span class="n">4.3</span>保存と、利用者への注意</h2>
+<blockquote><p>「閲覧コンテキストが会話履歴に保存されることはありません。プロンプトと Copilot の応答だけです。」</p><footer>出典 <span class="cite">[1]</span></footer></blockquote>
+<div class="box warn"><span class="lb">注意</span><p>閲覧コンテキストを使って生成された Copilot の応答は会話履歴に残ります。また、この記事は閲覧データがモデルのトレーニングに使われるかどうかには触れていません。</p></div>
+<blockquote><p>「閲覧コンテキストとして使用したくない機密情報は共有しないでください。」</p><footer>出典 <span class="cite">[1]</span>（<span class="cite">[2]</span> にも同じ文があります）</footer></blockquote>
+
+<h2 class="sec"><span class="n">4.4</span>設定をオフにしたときの動作</h2>
+<blockquote><p>オフにすると「Copilot は閲覧データを使用しなくなり、より汎用的な提案と応答が表示されます。」</p><footer>出典 <span class="cite">[1]</span></footer></blockquote>
+<div class="box info" id="labels"><span class="lb">情報　設定名の表記</span><p>設定の名称は、Microsoft のページや Edge のバージョンによって表記が少しずつ違います。「Copilot に Web 上のコンテキストの手がかりの読み取りを許可する」「Copilot が Web 上のコンテキストの手がかりを読み取れるようにする」、英語版では “Allow Copilot to read context clues on the web” です。Edge の画面では「Web 上のコンテキストによるヒントを、Copilot が読み取ることを許可する」と表示されることもあります。いずれも同じ設定です。</p></div>
+
+<h1 class="ch" id="howto"><span class="n">5</span>利用者向けの推奨事項</h1>
+
+<h2 class="sec"><span class="n">5.1</span>閲覧コンテキストの読み取りをオフにする</h2>
+<div class="reco" id="R1"><div class="hd"><span class="id">R1</span><span class="t">Copilot による Web 上のコンテキストの読み取りをオフにする</span></div>
+<ol>
+<li>Edge 右上の <span class="path">「…」（設定など）</span> を開く</li>
+<li><span class="path">「設定」→「Copilot と AI」</span> を開く</li>
+<li><span class="path">「Copilot に Web 上のコンテキストの手がかりの読み取りを許可する」</span>（表記は版により異なります。<a href="#labels">4.4 の注記</a>を参照）を<strong>オフ</strong>にする</li>
+<li>同じ画面に <span class="path">「Journeys」</span> があれば、それもオフにする</li>
+</ol></div>
+<div class="box info"><span class="lb">情報</span><p>以前の Edge では「設定 → サイドバー → Copilot → ページのコンテンツへのアクセスを許可」という場所と名前でした。</p></div>
+
+<h2 class="sec"><span class="n">5.2</span>使い方で守る</h2>
+<div class="reco" id="R2"><div class="hd"><span class="id">R2</span><span class="t">未公開の PDF は、Edge ではなく PDF 専用のアプリで開く</span></div><p>Acrobat Reader などの PDF 専用アプリを使います。</p></div>
+<div class="reco" id="R3"><div class="hd"><span class="id">R3</span><span class="t">Copilot を使う前に、機密情報を表示しているタブを閉じる</span></div></div>
+<div class="reco" id="R4"><div class="hd"><span class="id">R4</span><span class="t">他の生成 AI は、Copilot を使う Edge のプロファイルとは別のブラウザかプロファイルで使う</span></div><p>Gemini、ChatGPT などが対象です。</p></div>
+<div class="reco" id="R5"><div class="hd"><span class="id">R5</span><span class="t">閲覧履歴を定期的に消去する</span></div></div>
+
+<h2 class="sec"><span class="n">5.3</span>Copilot 自体のプライバシー設定も見直す</h2>
+<div class="reco" id="R6"><div class="hd"><span class="id">R6</span><span class="t">Copilot のトレーニング利用と、個人用設定とメモリをオフにする</span></div><p>個人の Microsoft アカウントで Copilot を使う場合、Copilot の設定から「会話アクティビティのトレーニング」（モデルのトレーニングへの利用）と「個人用設定とメモリ」をオフにできます<span class="cite">[6]</span>。</p></div>
+
+<h1 class="ch" id="org"><span class="n">6</span>管理者向けの推奨事項</h1>
+<p>職場・学校アカウント（Microsoft Entra ID）でサインインした Edge のプロファイルには、次のポリシーが使えます。どちらも「無効」にすると Copilot はページ内容にアクセスできなくなります。</p>
+<div class="scroll">
+<table class="stack">
+<caption><b>表 6.1</b>　Copilot のページ内容へのアクセスを制御するポリシー<span class="cite">[4][5]</span></caption>
+<thead><tr><th>ポリシー名</th><th>対象</th><th>対応バージョン</th><th>未設定時の既定</th></tr></thead>
+<tbody>
+<tr><td><code>CopilotPageContext</code></td><td>サイドペインの Copilot によるページ内容へのアクセス（Entra ID プロファイル）</td><td>Windows・macOS 124 以降</td><td>EU 以外ではオン（日本はオン）</td></tr>
+<tr><td><code>EdgeEntraCopilotPageContext</code></td><td>ページ内容、閲覧履歴、動画の字幕（Microsoft 365 Copilot Chat、企業データ保護付き Copilot）</td><td>Windows・macOS 130 以降</td><td>EU 以外ではオン（日本はオン）</td></tr>
+</tbody>
+</table>
+</div>
+<div class="reco" id="R7"><div class="hd"><span class="id">R7</span><span class="t">Entra ID プロファイルに、表 6.1 のポリシーを「無効」で配布する</span></div>
+<p>グループ ポリシーの場所は「管理用テンプレート / Microsoft Edge」、レジストリは <code>SOFTWARE\Policies\Microsoft\Edge</code>（REG_DWORD、0 で無効）です。</p></div>
+<div class="box warn"><span class="lb">注意</span><p>どちらのポリシーも、<strong>個人の Microsoft アカウントでサインインしたプロファイルには効きません</strong>。</p></div>
+<div class="reco" id="R8"><div class="hd"><span class="id">R8</span><span class="t">個人アカウントで使う利用者には、R1 の手順で各自にオフにしてもらう</span></div></div>
+<div class="box info"><span class="lb">情報</span><p>Microsoft Purview の DLP や Intune MAM のポリシーで保護されたページは、Copilot がアクセスできないようにすることもできます<span class="cite">[3]</span>。</p></div>
+
+<h1 class="ch" id="gov"><span class="n">7</span>日本の行政機関の動向</h1>
+<p>2026年12月6日時点で、デジタル庁、国家サイバー統括室（NISC）、IPA、JPCERT/CC、個人情報保護委員会、東京都などの資料を調べましたが、Edge のこの設定をオフにするよう求めるものは見つかりませんでした。生成 AI の利用一般について、次のような注意が出ています。</p>
+<div class="scroll">
+<table class="stack">
+<caption><b>表 7.1</b>　生成 AI の利用に関する行政機関の主な資料</caption>
+<thead><tr><th>資料</th><th>内容</th><th>Edge 設定への言及</th></tr></thead>
+<tbody>
+<tr><td>デジタル庁 DS-920 生成AIの調達・利活用に係るガイドライン 2.0版（2026年6月）<span class="cite">[7]</span></td><td>要機密情報は原則として扱えない</td><td><span class="flag">なし</span></td></tr>
+<tr><td>個人情報保護委員会 生成AIサービスの利用に関する注意喚起等（2023年6月）<span class="cite">[8]</span></td><td>プロンプトに個人情報を入力する際の注意</td><td><span class="flag">なし</span></td></tr>
+<tr><td>東京都 生成AI利用の手引き（2026年3月）<span class="cite">[9]</span></td><td>承認されたツールのみ利用、私物端末での業務利用は禁止</td><td><span class="flag">なし</span></td></tr>
+<tr><td>IPA AIセキュリティ短信 2026年11月号<span class="cite">[10]</span></td><td>閲覧中のページを AI に送る機能や、AI ブラウザ拡張の脆弱性を紹介</td><td><span class="flag">なし</span></td></tr>
+</tbody>
+</table>
+</div>
+<p>このため、この注意喚起は、行政機関の通知ではなく Microsoft 公式の説明と、上記の一般的な情報管理の指針を根拠としています。</p>
+
+</div>
+</div>
+
+<!-- Back matter -->
+<div class="paper">
+<div class="run"><span>Edge の Copilot を安全に使うための推奨事項</span><span>付録・参考文献</span></div>
+<div class="sheet">
+
+<h1 class="ch" id="appA"><span class="n">A</span>推奨事項の一覧</h1>
+<div class="scroll">
+<table class="rlist">
+<thead><tr><th>番号</th><th>推奨事項</th><th>対象</th></tr></thead>
+<tbody>
+<tr><td><a href="#R1">R1</a></td><td>Copilot による Web 上のコンテキストの読み取りをオフにする</td><td>利用者</td></tr>
+<tr><td><a href="#R2">R2</a></td><td>未公開の PDF は、Edge ではなく PDF 専用のアプリで開く</td><td>利用者</td></tr>
+<tr><td><a href="#R3">R3</a></td><td>Copilot を使う前に、機密情報を表示しているタブを閉じる</td><td>利用者</td></tr>
+<tr><td><a href="#R4">R4</a></td><td>他の生成 AI は、別のブラウザかプロファイルで使う</td><td>利用者</td></tr>
+<tr><td><a href="#R5">R5</a></td><td>閲覧履歴を定期的に消去する</td><td>利用者</td></tr>
+<tr><td><a href="#R6">R6</a></td><td>Copilot のトレーニング利用と、個人用設定とメモリをオフにする</td><td>利用者</td></tr>
+<tr><td><a href="#R7">R7</a></td><td>Entra ID プロファイルに、表 6.1 のポリシーを「無効」で配布する</td><td>管理者</td></tr>
+<tr><td><a href="#R8">R8</a></td><td>個人アカウントで使う利用者には、R1 の手順で各自にオフにしてもらう</td><td>管理者</td></tr>
+</tbody>
+</table>
+</div>
+
+<h1 class="fm" id="sources">参考文献</h1>
+<p class="note" style="font-size:14px;color:var(--mute)">いずれも 2026年12月6日に確認。</p>
+<ol class="bib">
+<li><span class="k">[1]</span><span>Microsoft、「Copilot in Edge でのコンテキスト ヒントのしくみ」、Microsoft サポート。<a href="https://support.microsoft.com/ja-jp/microsoft-copilot/how-context-clues-work-copilot-edge">日本語版</a>／<a href="https://support.microsoft.com/en-US/microsoft-copilot/how-context-clues-work-copilot-edge">英語版</a></span></li>
+<li><span class="k">[2]</span><span>Microsoft、「Microsoft Edge で Copilot を使ってみる」、Microsoft サポート。<a href="https://support.microsoft.com/ja-jp/edge/copilot/getting-started-with-copilot-in-microsoft-edge">リンク</a></span></li>
+<li><span class="k">[3]</span><span>Microsoft、“Copilot in Edge webpage summarization behavior”、Microsoft Learn。<a href="https://learn.microsoft.com/en-us/DeployEdge/edge-learnmore-copilot-page-summary-results">リンク</a></span></li>
+<li><span class="k">[4]</span><span>Microsoft、“CopilotPageContext” ポリシー、Microsoft Learn。<a href="https://learn.microsoft.com/en-us/DeployEdge/microsoft-edge-browser-policies/copilotpagecontext">リンク</a></span></li>
+<li><span class="k">[5]</span><span>Microsoft、“EdgeEntraCopilotPageContext” ポリシー、Microsoft Learn。<a href="https://learn.microsoft.com/en-us/deployedge/microsoft-edge-browser-policies/edgeentracopilotpagecontext">リンク</a></span></li>
+<li><span class="k">[6]</span><span>Microsoft、「Microsoft Copilot のプライバシー コントロール」、Microsoft サポート。<a href="https://support.microsoft.com/ja-jp/microsoft-copilot/microsoft-copilot-privacy-controls">リンク</a></span></li>
+<li><span class="k">[7]</span><span>デジタル庁、「デジタル社会推進標準ガイドライン DS-920 行政の進化と革新のための生成AIの調達・利活用に係るガイドライン」、2026年6月12日。<a href="https://www.digital.go.jp/assets/contents/node/information/field_ref_resources/decb64eb-f26e-41cb-8d37-f3dd173108b8/59054b35/20260612_resources_standard_guidelines_guideline_01.pdf">PDF</a></span></li>
+<li><span class="k">[8]</span><span>個人情報保護委員会、「生成AIサービスの利用に関する注意喚起等について」、2023年6月2日。<a href="https://www.ppc.go.jp/news/press/2023/230602kouhou/">リンク</a></span></li>
+<li><span class="k">[9]</span><span>東京都デジタルサービス局、「東京都AI導入・活用ガイドラインに基づく 生成AI利用の手引き Version 1.0」、2026年3月。<a href="https://www.digitalservice.metro.tokyo.lg.jp/documents/d/digitalservice/ai_guideline_03">PDF</a></span></li>
+<li><span class="k">[10]</span><span>情報処理推進機構（IPA）、「AI セキュリティ短信 2026年11月号」、2026年11月13日。<a href="https://www.ipa.go.jp/digital/ai/security/rcu1hd0000007gji-att/2026-5_1113.pdf">PDF</a></span></li>
+</ol>
+
+<p class="end">Microsoft のページや Edge の画面は更新されることがあります。配布前に、リンク先の最新の表記を確認してください。</p>
+</div>
+</div>
+
+</body>
+</html>
